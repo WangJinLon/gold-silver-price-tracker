@@ -1,0 +1,78 @@
+name: 每2小时爬黄金白银价格
+
+on:
+  # 手动运行按钮：部署后先点这个测试，不用等2小时
+  workflow_dispatch:
+  schedule:
+    # GitHub 使用 UTC 时间；17 */2 表示每2小时的第17分钟运行
+    # 换算成北京时间，大约是 00:17、02:17、04:17……运行
+    - cron: "17 */2 * * *"
+
+# contents: write 是为了把 data 文件夹里的数据提交回仓库
+# pages / id-token 是发布 GitHub Pages 趋势页需要的权限
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# 上一次还没跑完时，不让下一次同时跑
+concurrency:
+  group: gold-silver-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 下载仓库代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 安装依赖
+        run: npm install
+
+      - name: 检查 TypeScript 类型
+        run: npm run typecheck
+
+      - name: 爬黄金白银价格并保存到 data 文件夹
+        run: npm run crawl
+
+      - name: 把 data 文件夹提交回仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "data 文件夹没有变化，不用提交"
+          else
+            git commit -m "更新黄金白银价格"
+            git push
+          fi
+
+      - name: 从 data 文件夹生成金银趋势页
+        run: npm run generate
+
+      - name: 准备 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传趋势页
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布趋势页
+        id: deployment
+        uses: actions/deploy-pages@v4

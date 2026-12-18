@@ -1,0 +1,1 @@
+{"devDependencies":{"@types/node":"^22.10.2","tsx":"^4.19.2","typescript":"^5.7.2"},"engines":{"node":">=20"},"name":"gold-silver-price-tracker","private":true,"scripts":{"crawl":"tsx src/crawl.ts","crawl:test":"tsx src/crawl.ts --dry-run","generate":"tsx src/generate-trend.ts","typecheck":"tsc --noEmit"},"type":"module","version":"1.2.0"}
