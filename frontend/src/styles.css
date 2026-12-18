@@ -1,0 +1,420 @@
+/* Apple design 风格：素灰底、白卡片、系统字体、毛玻璃导航、分段控件 */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color: #1d1d1f;
+  background: #f5f5f7;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f5f5f7;
+}
+
+a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* 毛玻璃顶栏 */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nav-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 14px 22px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav-subtitle {
+  color: #86868b;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 56px 22px 64px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #b25f00;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.hero-subtitle {
+  margin: 16px 0 0;
+  color: #6e6e73;
+  font-size: 18px;
+}
+
+/* 价格卡片 */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.price-card,
+.chart-card {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.price-card {
+  padding: 22px;
+}
+
+.price-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6e6e73;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.price-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.price-dot.gold {
+  background: #ff9500;
+}
+
+.price-dot.silver {
+  background: #8e8e93;
+}
+
+.price-dot.blue {
+  background: #0071e3;
+}
+
+.price-value {
+  margin-top: 10px;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-unit {
+  margin-left: 5px;
+  color: #86868b;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* 趋势图卡片 */
+.chart-card {
+  padding: 28px;
+}
+
+.chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.chart-header h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.chart-subtitle {
+  margin: 6px 0 0;
+  color: #6e6e73;
+  font-size: 15px;
+}
+
+.change {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.change.up {
+  color: #248a3d;
+  background: rgba(52, 199, 89, 0.14);
+}
+
+.change.down {
+  color: #d70015;
+  background: rgba(255, 59, 48, 0.12);
+}
+
+/* iOS 分段控件 */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: #e8e8ed;
+}
+
+.segmented-item {
+  border: 0;
+  border-radius: 9px;
+  padding: 7px 16px;
+  background: transparent;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.segmented-item.active {
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.chart-wrap {
+  height: 380px;
+  margin-top: 12px;
+}
+
+.empty-state {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #86868b;
+  font-size: 15px;
+  text-align: center;
+}
+
+.chart-tooltip {
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.chart-tooltip-time {
+  color: #86868b;
+  font-size: 12px;
+}
+
+.chart-tooltip-value {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5ea;
+}
+
+.stats-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stats-row span {
+  color: #86868b;
+  font-size: 13px;
+}
+
+.stats-row strong {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  margin-top: 28px;
+  color: #86868b;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+@media (max-width: 820px) {
+  .price-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 36px 16px 48px;
+  }
+
+  .price-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .price-card {
+    padding: 18px;
+  }
+
+  .price-value {
+    font-size: 24px;
+  }
+
+  .chart-card {
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .chart-wrap {
+    height: 300px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segmented {
+    display: flex;
+  }
+
+  .segmented-item {
+    flex: 1;
+    padding-inline: 8px;
+  }
+}
+
+/* 全部时间统计 */
+.all-time-card {
+  margin-top: 16px;
+}
+
+.all-time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.all-time-item {
+  padding: 18px;
+  border-radius: 18px;
+  background: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.all-time-item span {
+  color: #86868b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.all-time-item strong {
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.all-time-item small {
+  color: #86868b;
+  font-size: 12px;
+}
+
+@media (max-width: 820px) {
+  .all-time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .all-time-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .all-time-item {
+    padding: 16px;
+  }
+
+  .all-time-item strong {
+    font-size: 18px;
+  }
+}

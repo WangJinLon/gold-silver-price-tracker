@@ -4,8 +4,11 @@
 
 - 爬虫：`src/crawl.ts`
 - 数据读写：`src/storage.ts`
-- 趋势页生成：`src/generate-trend.ts`
+- 趋势数据生成：`src/generate-trend.ts`
 - 类型定义：`src/types.ts`
+- 访问页面：`frontend/src/App.tsx`（React + TypeScript）
+- 页面样式：`frontend/src/styles.css`（Apple design 风格）
+- 趋势图：Chart.js 图表库
 - 历史数据：`data/prices.json`
 - 最新数据：`data/latest.json`
 
@@ -19,9 +22,9 @@
 4. 把黄金、白银换算成人民币/克。
 5. 把当前时间和价格追加到 `data/prices.json`，最新一次写入 `data/latest.json`。
 6. 把 `data` 文件夹提交回 GitHub 仓库。
-7. 生成趋势图页面，并发布到 GitHub Pages。
+7. 用 React + Chart.js 构建趋势图页面，并发布到 GitHub Pages。
 
-页面顶部显示黄金国内估算、黄金国际换算、白银国际换算和汇率；下面可以切换黄金/白银趋势，以及 24 小时、7 天、30 天、90 天范围。
+页面使用 Apple design 风格：素灰底、白圆角卡片、毛玻璃顶栏和 iOS 分段控件。顶部显示黄金国内估算、黄金国际换算、白银国际换算和汇率；趋势图可以切换黄金/白银，以及 24 小时、7 天、30 天、90 天、全部范围。页面下方还有全部时间统计：历史最高、历史最低、历史平均、首次记录、最新价格、最高最低差和至今涨跌。
 
 ## 数据文件长什么样
 
@@ -116,14 +119,20 @@ npm run typecheck
 npm run crawl:test
 ```
 
-真正爬一次并写入 `data` 文件夹，再生成趋势页：
+真正爬一次并写入 `data` 文件夹，再构建 React 趋势页：
 
 ```bash
 npm run crawl
-npm run generate
+npm run build:site
 ```
 
-生成好的页面在 `site/index.html`。
+构建好的页面在 `site/index.html`。
+
+本地开发页面：
+
+```bash
+npm run dev
+```
 
 ## 注意
 
