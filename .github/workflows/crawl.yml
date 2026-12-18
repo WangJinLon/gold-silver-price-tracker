@@ -55,8 +55,8 @@ jobs:
             git push
           fi
 
-      - name: 从 data 文件夹生成金银趋势页
-        run: npm run generate
+      - name: 构建 React 趋势页
+        run: npm run build:site
 
       - name: 准备 GitHub Pages
         uses: actions/configure-pages@v5
