@@ -1,17 +1,17 @@
 {
-  "fetchedAt": "2026-12-29T12:33:45.933Z",
+  "fetchedAt": "2026-12-29T21:13:07.775Z",
   "gold": {
     "symbol": "XAU",
-    "usdPerOunce": 3590.810059,
-    "cnyPerGram": 772.5272225790106,
-    "chinaCnyPerGram": 777.9349131370636,
-    "sourceUpdatedAt": "2026-12-29T12:33:23Z"
+    "usdPerOunce": 3540.050049,
+    "cnyPerGram": 761.6067091296574,
+    "chinaCnyPerGram": 766.9379560935649,
+    "sourceUpdatedAt": "2026-12-29T21:12:54Z"
   },
   "silver": {
     "symbol": "XAG",
-    "usdPerOunce": 42.474499,
-    "cnyPerGram": 9.137967813324813,
-    "sourceUpdatedAt": "2026-12-29T12:33:23Z"
+    "usdPerOunce": 41.127998,
+    "cnyPerGram": 8.848281458257746,
+    "sourceUpdatedAt": "2026-12-29T21:12:53Z"
   },
   "usdCnyRate": 6.691605,
   "exchangeRateUpdatedAt": "Tue, 29 Dec 2026 00:02:31 +0000"
